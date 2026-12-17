@@ -1,5 +1,7 @@
+import { SearchParamsContext } from "next/dist/shared/lib/hooks-client-context.shared-runtime";
 import styles from "./page.module.css";
 import Element from "@/components/Element";
+import SearchPokemon from "@/components/searchPokemon";
 
 const url = "https://pokeapi.co/api/v2/pokemon?limit=20"
 
@@ -32,10 +34,6 @@ export default async function Home() {
         <h1>
             Pokémon
         </h1>
-        <ul>
-            {pokemons.map((pokemon) => (
-                <Element key={pokemon.id} pokemon={pokemon}/>
-            ))}
-        </ul>
+        <SearchPokemon pokemons={pokemons}/>
     </div>
 }
