@@ -1,7 +1,7 @@
 import { SearchParamsContext } from "next/dist/shared/lib/hooks-client-context.shared-runtime";
 import styles from "./page.module.css";
 import Element from "@/components/Element";
-import SearchPokemon from "@/components/searchPokemon";
+import SearchPokemon from "@/components/SearchPokemon";
 
 const url = "https://pokeapi.co/api/v2/pokemon?limit=20"
 
@@ -31,7 +31,7 @@ export default async function Home() {
    const pokemons = await getPokemon();
 
     return <div>
-        <h1>
+        <h1 className="home-title">
             Pokémon
         </h1>
         <SearchPokemon pokemons={pokemons}/>

@@ -19,11 +19,11 @@ export default async function PokemonDetail({params}:Props) {
     const pokemon = await getPokemon(id);
 
     return (
-        <main>
-            <img src={pokemon.image} alt="pokemon.name"/>
-            <div>
-                <p>N° Code : {pokemon.id}</p>
-                <h1>{pokemon.name}</h1>
+        <main className="pokemon-detail">
+            <img src={pokemon.image} alt="pokemon.name" className="detail-image"/>
+            <div className="detail-info">
+                <p className="detail-number">N° Code : {pokemon.id}</p>
+                <h1 className="detail-name">{pokemon.name}</h1>
             </div>
         </main>
     );

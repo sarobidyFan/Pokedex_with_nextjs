@@ -17,20 +17,21 @@ export default function SearchPokemon({pokemons}: Props){
     );
 
     return (
-        <div>
+        <div className="search-container">
             <input type="text" 
                 placeholder="Rechercher un pokemon..."
                 value={search}
                 onChange={(e)=>setSearch(e.target.value)}
+                className="search-input"
             />
 
-            <div>
+            <div className="pokemon-grid">
                 {filteredPokemon.map((pokemon)=>
                     <Element key={pokemon.id} pokemon={pokemon}/>
                 )}
             </div>
 
-            {filteredPokemon.length === 0 && <p>Aucun pokemon trouvé</p>}
+            {filteredPokemon.length === 0 && <p className="no-results">Aucun pokemon trouvé</p>}
         </div>
     )
 }
